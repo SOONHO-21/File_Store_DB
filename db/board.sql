@@ -7,9 +7,6 @@ create table board (
     content text,
     is_html char(1),
     regist_day char(20),
-    file_name char(40),
-    file_type char(40),
-    file_copied char(40),
     primary key(num)
 );
 

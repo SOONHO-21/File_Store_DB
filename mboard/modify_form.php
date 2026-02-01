@@ -73,7 +73,7 @@ function check_input(){
             </li>
             <li class="list-group-item">
                 <span> 첨부 파일 : </span>
-                <span><input type="file" name="upfile"><?=$file_name?></span>
+                <span class="col2"><input type="file" name="upfile" formaction="upfile.php"><?=$file_name?></span>
             </li>
         </ul>
         <ul>

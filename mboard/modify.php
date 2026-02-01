@@ -5,17 +5,17 @@
     $num = $_GET["num"];
     $page = $_GET["page"];
 
-    $stmt = $con->prepare("SELECT * FROM board WHERE num = ?");
-    $stmt->bind_param('i', $num);
+    $stmt = $con->prepare("SELECT * FROM board WHERE num = ? AND id = ?");
+    $stmt->bind_param('is', $num, $userid);
     $stmt->execute();
 
     $result = $stmt->get_result();
     $row = $result->fetch_assoc();
 
-    if(!$userid) {
+    if(!$row) {
         echo "
             <script>
-                alert('게시판 수정은 로그인 후 이용해 주세요!');
+                alert('남이 쓴 글은 수정할 수 없습니다.');
                 history.go(-1);
             </script>
         ";

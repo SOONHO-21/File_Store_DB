@@ -1,19 +1,32 @@
 <?php
-    $file_type = $_GET["file_type"];
-    $file_copied = basename($_GET["file_copied"]);  // 취약점 패치 버전
-    $safe_dir = "/var/www/uploads/data/";
-    $file_path = $safe_dir.$file_copied;
+    ini_set('display_errors', 1);
+    error_reporting(E_ALL);
 
-    if(file_exists($file_path) && strpos(realpath($file_path), realpath($safe_dir)) === 0) {    // 취약점 패치 버전
-        header("Content-Type: application/octet-stream");
-        header('Content-Description: File Transfer');
-        header("Content-Disposition: attachment; filename=$file_copied");
-        header("Content-Transfer-Encoding:binary");
-        header("Cache-Control:cache,must-revalidate");
+    include "../include/db_connect.php";
+
+    $num = $_GET['num'];
+
+    // 2. 파일 데이터 조회
+    $stmt = $con->prepare("SELECT file_name, file_type, file_data FROM file_table WHERE board_num = ?");
+    $stmt->bind_param("i", $num);
+    $stmt->execute();
+    mysqli_stmt_store_result($stmt);
+    mysqli_stmt_bind_result($stmt, $fileName, $fileType, $fileData);
+    mysqli_stmt_fetch($stmt);
+
+    if ($stmt->num_rows > 0) {
+        // 3. 헤더 설정 및 파일 출력
+        header("Content-Type: " . $fileType);
+        header("Content-Disposition: attachment; filename=\"" . basename($fileName) . "\"");
+        header("Content-Length: " . strlen($fileData));
+        header("Cache-Control: no-cache, must-revalidate");
         header("Pragma: public");
-        header("Content-Length: " . filesize($file_path));
-        flush();
-        readfile($file_path);
-        die();
+        
+        echo $fileData; // BLOB 데이터 출력
+    } else {
+        echo "파일을 찾을 수 없습니다.";
     }
+
+    mysqli_stmt_close($stmt);
+    mysqli_close($con);
 ?>

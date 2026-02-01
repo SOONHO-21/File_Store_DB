@@ -18,6 +18,11 @@
                 location.href = 'list.php?page=$page';
             </script>";
     } else {
+        // 1. 파일 테이블에서 관련 파일 먼저 삭제 (자식)
+        $stmt_file = $con->prepare("DELETE FROM file_table WHERE board_num = ?");
+        $stmt_file->bind_param("i", $num);
+        $stmt_file->execute();
+
         $stmt = $con->prepare("DELETE FROM board WHERE num = ?");
         $stmt->bind_param('i', $num);
         $stmt->execute();

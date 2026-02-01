@@ -1,4 +1,7 @@
 <?php
+    ini_set('display_errors', 1);
+    error_reporting(E_ALL);
+
     $num = $_GET["num"];
     $page  = isset($_GET['page'])  ? intval($_GET['page']) : 1;	// 기본값 1
 
@@ -28,9 +31,15 @@
         $content = str_replace("\n", "<br>", $content);     // 줄바꿈 변환
     }
 
-    $file_name = $row["file_name"];
-    $file_type = $row["file_type"];
-    $file_copied = $row["file_copied"];
+    $stmt_file = $con->prepare("SELECT * FROM file_table WHERE board_num = ?");
+    $stmt_file->bind_param("i", $num);
+    $stmt_file->execute();
+    $result_file = $stmt_file->get_result();
+    $row_file = mysqli_fetch_assoc($result_file);
+
+    $file_name = $row_file["file_name"];
+    $file_type = $row_file["file_type"];
+    $file_copied = $row_file["copied_file_name"];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -62,11 +71,19 @@ function ripple_check_input(){
 
             echo "<br><br>";
 
+            $is_img = [
+                'image/jpeg',
+                'image/png',
+                'image/webp'
+            ];
+
             if($file_name) {
-                if(str_contains($file_type, "image"))   // 업로드 파일이 이미지라면
+                if (in_array($file_type, $is_img, true)) {
+                    // 업로드 파일이 이미지라면
                     echo "<img src='inserted_img.php?num=$num' width='660' height='450'>";     // 브라우저상에 이미지 출력
-                
-                echo "▷ 첨부파일 : $file_copied &nbsp;&nbsp;&nbsp;&nbsp; <a href='download.php?file_type=$file_type&file_copied=$file_copied'>$file_copied</a>";
+                }
+
+                echo "▷ 첨부파일 : $file_name &nbsp;&nbsp;&nbsp;&nbsp; <a href='download.php?num=$num'>파일 다운로드</a>";
             }
         ?>
     </ul>

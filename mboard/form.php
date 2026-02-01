@@ -49,7 +49,7 @@ function check_input(){
             </li>
             <li>
                 <span class="col1"> 첨부 파일 : </span>
-                <span class="col2"><input type="file" name="upfile"></span>
+                <span class="col2"><input type="file" name="upfile" formaction="upfile.php"></span>
             </li>
         </ul>
         <ul class="buttons">

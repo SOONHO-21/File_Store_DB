@@ -1,3 +1,3 @@
 <?php
-    $con = mysqli_connect("localhost", "user", "12345", "sample");     // 예시일 뿐입니다.
+    $con = mysqli_connect("localhost", "board_user", "s112pass!", "File_Store_db");
 ?>
